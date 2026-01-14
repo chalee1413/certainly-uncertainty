@@ -1,0 +1,15 @@
+# Additional requirements for HuggingFace backend
+# Install with: pip install -r requirements.txt -r requirements-huggingface.txt
+
+# HuggingFace Transformers (for local model inference)
+transformers>=4.35.0
+torch>=2.1.0
+accelerate>=0.24.0
+
+# Optional: For GPU support, install PyTorch with CUDA
+# Visit https://pytorch.org/get-started/locally/ for CUDA-enabled PyTorch
+# Example for CUDA 11.8:
+# torch>=2.1.0+cu118 --index-url https://download.pytorch.org/whl/cu118
+# Example for CUDA 12.1:
+# torch>=2.1.0+cu121 --index-url https://download.pytorch.org/whl/cu121
+

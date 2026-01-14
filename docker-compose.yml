@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  jupyter:
+    build: .
+    ports:
+      - "8888:8888"
+    volumes:
+      - .:/app
+      - ./data:/app/data
+      - ./results:/app/results
+    environment:
+      # Backend selection: "novita" (default) or "huggingface"
+      - MODEL_BACKEND=${MODEL_BACKEND:-novita}
+      # Novita API (required if MODEL_BACKEND=novita)
+      - NOVITA_API_KEY=${NOVITA_API_KEY:-}
+      - NOVITA_API_BASE_URL=${NOVITA_API_BASE_URL:-https://api.novita.ai/openai}
+      - DEFAULT_MODEL=${DEFAULT_MODEL:-meta-llama/llama-3.1-8b-instruct}
+      # HuggingFace (required if MODEL_BACKEND=huggingface)
+      - HF_MODEL_NAME=${HF_MODEL_NAME:-mistralai/Mistral-7B-Instruct-v0.2}
+    # Uncomment for GPU support (only needed for HuggingFace backend)
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+
